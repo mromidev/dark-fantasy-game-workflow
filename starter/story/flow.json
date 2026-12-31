@@ -1,0 +1,25 @@
+{
+  "title": "Example: the gate and the prince",
+  "start": "village",
+  "steps": [
+    { "id": "village", "type": "walk", "goal": "Ask somebody for the way", "next": "old_woman" },
+    { "id": "old_woman", "type": "talk", "who": "Old woman", "lines": ["The road goes through the forest.", "The soldiers will not let you pass."], "set": { "knows_the_way": true }, "next": "forest_gate" },
+    { "id": "forest_gate", "type": "fight", "enemies": ["sword", "axe", "spear"], "checkpoint": true, "win": "fork", "lose": "forest_gate" },
+    { "id": "fork", "type": "choice", "question": "Two roads", "checkpoint": true, "options": [
+      { "text": "The dark road on the left", "next": "clearing" },
+      { "text": "The golden road on the right", "next": "lost" }
+    ] },
+    { "id": "lost", "type": "fail", "text": "You got lost", "next": "fork" },
+    { "id": "clearing", "type": "cut", "shots": ["wide_clearing", "prince_turns"], "next": "prince" },
+    { "id": "prince", "type": "choice", "question": "The prince looks at your sword", "checkpoint": true, "options": [
+      { "text": "Lower your sword and talk", "set": { "prince": "friend" }, "next": "castle" },
+      { "text": "Draw your sword", "next": "duel" }
+    ] },
+    { "id": "duel", "type": "fight", "enemies": ["prince"], "set": { "prince": "beaten" }, "win": "castle", "lose": "prince" },
+    { "id": "castle", "type": "cut", "shots": ["castle_gate"], "next": "end" },
+    { "id": "end", "type": "end", "text": [
+      { "if": { "prince": "friend" }, "say": "The prince walks beside you." },
+      { "if": { "prince": "beaten" }, "say": "You carry his crown." }
+    ] }
+  ]
+}
